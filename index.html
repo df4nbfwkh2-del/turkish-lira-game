@@ -1,2 +1,68 @@
 # turkish-lira-game
 Telegram Tap to Earn Game
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkish Lira Game</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial;text-align:center;padding:25px;
+}
+h1{color:#f5c542}
+.balance{font-size:35px;margin:35px}
+.coin{
+ width:190px;height:190px;border-radius:50%;
+ background:linear-gradient(145deg,#ffe88a,#d69a14);
+ color:#704700;font-size:65px;font-weight:bold;
+ border:8px solid #fff0a8;
+ display:flex;align-items:center;justify-content:center;
+ margin:30px auto;cursor:pointer;
+ box-shadow:0 0 35px #d69a14;
+ user-select:none;
+}
+.coin:active{transform:scale(.94)}
+button{
+ background:#f5c542;border:0;padding:15px 25px;
+ border-radius:12px;font-size:17px;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h1> TURKISH LIRA </h1>
+<p>Your digital empire starts here!</p>
+<div class="balance">🪙 <span id="score">0</span></div>
+<div class="coin" id="coin">₺</div>
+<p>Tap to earn coins!</p>
+<button id="bonus">Daily Bonus +100</button>
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+let score=Number(localStorage.getItem("score")||0);
+document.getElementById("score").textContent=score;
+
+document.getElementById("coin").onclick=()=>{
+ score++;
+ update();
+ tg.HapticFeedback.impactOccurred("light");
+};
+
+document.getElementById("bonus").onclick=()=>{
+ score+=100;
+ update();
+};
+
+function update(){
+ document.getElementById("score").textContent=score;
+ localStorage.setItem("score",score);
+}
+</script>
+</body>
+</html>
